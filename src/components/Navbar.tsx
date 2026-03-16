@@ -19,8 +19,8 @@ export default function Navbar() {
 
     const onScroll = () => {
       setScrolled(window.scrollY > 8)
-
       const scrollY = window.scrollY + 140
+
       for (const sec of sections) {
         if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
           setActive(`#${sec.id}`)
@@ -40,7 +40,9 @@ export default function Navbar() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
     }
+
     window.addEventListener('keydown', onKey)
+
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
@@ -52,7 +54,7 @@ export default function Navbar() {
     : 'bg-black/40 border-white/10'
 
   return (
-    <header className={`sticky top-0 z-50 border-b backdrop-blur transition ${headerClass}`}>
+    <header className={`sticky top-0 z-50 relative border-b backdrop-blur transition ${headerClass}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <a href="#home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/10">
@@ -95,11 +97,11 @@ export default function Navbar() {
         </div>
 
         <button
-          className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white transition hover:bg-white/10 md:hidden"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm text-white transition hover:bg-white/10 md:hidden"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
         >
-          ☰
+          {open ? '✕' : '☰'}
         </button>
       </div>
 
@@ -110,14 +112,14 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
           />
 
-          <div className="absolute right-0 top-0 h-full w-[86%] max-w-sm border-l border-white/10 bg-black/90 p-5">
+          <div className="absolute right-0 top-0 h-dvh w-[82%] max-w-[340px] overflow-y-auto border-l border-white/10 bg-black/95 px-5 py-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold tracking-wide text-white">
                 STAY<span className="text-white/60">.dark</span>
               </span>
 
               <button
-                className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white transition hover:bg-white/10"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm text-white transition hover:bg-white/10"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
               >
@@ -125,7 +127,7 @@ export default function Navbar() {
               </button>
             </div>
 
-            <div className="mt-6 h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+            <div className="mt-5 h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
             <nav className="mt-6 flex flex-col gap-4">
               {navLinks.map((l) => {
@@ -135,7 +137,7 @@ export default function Navbar() {
                     key={l.href}
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className={`rounded-2xl border px-4 py-3 text-sm transition ${
+                    className={`rounded-2xl border px-4 py-3.5 text-sm transition ${
                       isActive
                         ? 'border-white/20 bg-white/10 text-white'
                         : 'border-white/10 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
@@ -147,11 +149,11 @@ export default function Navbar() {
               })}
             </nav>
 
-            <div className="mt-6 flex gap-2">
-              <button className="flex-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:bg-white/10">
+            <div className="mt-8 flex flex-col gap-3">
+              <button className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:bg-white/10">
                 Entrar
               </button>
-              <button className="flex-1 rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-white/90">
+              <button className="w-full rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-white/90">
                 Empezar
               </button>
             </div>

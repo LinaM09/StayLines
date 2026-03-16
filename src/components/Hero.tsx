@@ -1,10 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
 import heroImg from '../assets/pruebaaa.png'
 import Noise from './Noise'
-// import LinesSVG from './LinesSVG'
+import TattooTicker from './TattooTicker'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -23,30 +22,30 @@ export default function Hero() {
       const content = section.querySelector('[data-hero-content]')
       const badge = section.querySelector('[data-hero-badge]')
       const title = section.querySelector('[data-hero-title]')
-      const lead = section.querySelector('[data-hero-lead]')
-      const hr = section.querySelector('[data-hero-hr]')
       const desc = section.querySelector('[data-hero-desc]')
-      const ctas = section.querySelectorAll('[data-hero-cta]')
-      const chips = section.querySelectorAll('[data-hero-chip]')
+      const cta = section.querySelector('[data-hero-cta]')
+      const ticker = section.querySelector('[data-hero-ticker]')
 
-      // Estado inicial
-      gsap.set([badge, title, lead, hr, desc, ctas, chips], { opacity: 0, y: 14 })
-      gsap.set(title, { y: 22 })
-      gsap.set(bg, { scale: 1.06 })
+      gsap.set([badge, title, desc, cta, ticker], {
+        opacity: 0,
+        y: 18
+      })
 
-      // Intro
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .to(bg, { scale: 1, duration: 1.35 }, 0)
-        .to(badge, { opacity: 1, y: 0, duration: 0.7 }, 0.15)
-        .to(title, { opacity: 1, y: 0, duration: 0.9 }, 0.22)
-        .to([lead, hr, desc], { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.35)
-        .to(ctas, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 }, 0.48)
-        .to(chips, { opacity: 1, y: 0, duration: 0.55, stagger: 0.04 }, 0.58)
+      gsap.set(title, { y: 24 })
+      gsap.set(bg, { scale: 1.04 })
 
-      // Parallax background
+      gsap
+        .timeline({ defaults: { ease: 'power3.out' } })
+        .to(bg, { scale: 1, duration: 1.3 }, 0)
+        .to(badge, { opacity: 1, y: 0, duration: 0.65 }, 0.18)
+        .to(title, { opacity: 1, y: 0, duration: 0.85 }, 0.24)
+        .to(desc, { opacity: 1, y: 0, duration: 0.7 }, 0.34)
+        .to(cta, { opacity: 1, y: 0, duration: 0.55 }, 0.42)
+        .to(ticker, { opacity: 1, y: 0, duration: 0.6 }, 0.5)
+
       if (bg) {
         gsap.to(bg, {
-          yPercent: 10,
+          yPercent: 8,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
@@ -57,10 +56,9 @@ export default function Hero() {
         })
       }
 
-      // Micro “lift” del contenido en scroll (sutil)
       if (content) {
         gsap.to(content, {
-          y: -18,
+          y: -12,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
@@ -70,96 +68,78 @@ export default function Hero() {
           }
         })
       }
-
-      // Mouse drift (opcional, suave)
-      const onMove = (e: MouseEvent) => {
-        const r = section.getBoundingClientRect()
-        const x = (e.clientX - r.left) / r.width - 0.5
-        const y = (e.clientY - r.top) / r.height - 0.5
-        gsap.to(content, { x: x * 10, y: -18 + y * 8, duration: 0.6, ease: 'power2.out', overwrite: true })
-      }
-
-      section.addEventListener('mousemove', onMove)
-      return () => section.removeEventListener('mousemove', onMove)
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={sectionRef} id="home" className="relative min-h-screen overflow-hidden">
-      {/* Imagen */}
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative min-h-[100svh] overflow-hidden bg-black"
+    >
       <img
         data-hero-bg
         src={heroImg}
         alt="Stay True"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[72%_center] sm:object-[68%_center] lg:object-center"
       />
 
-      {/* Overlay y color accent */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/70 to-black" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-red-500/10 blur-3xl" />
-
-      {/* Lines (por encima del overlay, debajo del noise si quieres) */}
-      {/* <LinesSVG className="pointer-events-none absolute inset-0 opacity-80" count={20} /> */}
+      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/90" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.12),transparent_32%)]" />
 
       <Noise />
 
-      {/* Contenido */}
-      <div data-hero-content className="relative mx-auto flex min-h-screen max-w-6xl items-center px-4 py-16">
-        <div className="max-w-2xl">
+      <div
+        data-hero-content
+        className="relative mx-auto flex min-h-[100svh] max-w-7xl items-center px-5 pb-28 pt-28 sm:px-6 md:pt-32 lg:px-8 lg:pt-36"
+      >
+        <div className="relative z-10 w-full max-w-[580px]">
           <p
             data-hero-badge
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80 backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] text-white/80 backdrop-blur sm:text-xs"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
             Drop / Packaging Concept • 2026
           </p>
 
-          <h1 data-hero-title className="mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight text-white md:text-7xl">
+          <h1
+            data-hero-title
+            className="mt-5 max-w-[10ch] text-4xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+          >
             Stay True
           </h1>
 
-          <p data-hero-lead className="mt-3 text-base text-white/70 md:text-lg">
-            Prueba de página, versionado 1.0
+          <p
+            data-hero-desc
+            className="mt-4 max-w-[32rem] text-sm leading-7 text-white/72 sm:text-base"
+          >
+            Un concepto visual con carácter, estética oscura y una identidad pensada
+            para sentirse auténtica en cada detalle.
           </p>
 
-          <div data-hero-hr className="mt-5 h-px w-44 bg-gradient-to-r from-red-400/60 via-white/20 to-transparent" />
-
-          <p data-hero-desc className="mt-5 max-w-xl text-white/70">
-            Si Dios quiere se agregan librerias, por el momento Dios no quiere.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7">
             <a
               data-hero-cta
               href="#concepto"
-              className="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-white/90"
+              className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-black transition duration-200 hover:bg-white/90"
             >
               Ver concepto
             </a>
-            <a
-              data-hero-cta
-              href="#concepto"
-              className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm text-white transition hover:bg-white/10"
-            >
-              Leer contexto
-            </a>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-2 text-xs text-white/60">
-            {['Totebag', 'Reutilizable', 'Postales', 'Stickers', 'Sorpresas'].map((t) => (
-              <span
-                key={t}
-                data-hero-chip
-                className="rounded-full border border-white/10 bg-black/30 px-3 py-1 transition hover:border-white/20 hover:bg-white/5"
-              >
-                {t}
-              </span>
-            ))}
           </div>
         </div>
       </div>
+
+      <div
+        data-hero-ticker
+        className="absolute bottom-0 left-0 z-20 w-full"
+      >
+        <TattooTicker />
+      </div>
     </section>
+   
   )
 }
